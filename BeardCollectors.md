@@ -2,7 +2,7 @@
 It provide a collection of java usefull `Collector`
 
 
-## collectingAndThen
+## collectThenWaitAndStream
 Provide a collector usefull when you have to work with a `Stream<CompletableFuture<T>>`.
 it collect the Stream join all th Futures wait for them than stream results as a `Stream<OptionalCompletion<T>>`
 without break your pipeline.
