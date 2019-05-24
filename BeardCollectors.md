@@ -3,9 +3,7 @@ It provide a collection of java usefull `Collector`
 
 
 ## collectThenWaitAndStream
-Provide a collector usefull when you have to work with a `Stream<CompletableFuture<T>>`.
-it collect the Stream join all th Futures wait for them than stream results as a `Stream<OptionalCompletion<T>>`
-without break your pipeline.
+Provides a collector usefull when you have to work with a `Stream<CompletableFuture<T>>`. It collect the Stream, join all `Futures`, wait for them to complete, then streams results as a `Stream<OptionalCompletion<T>>` without break your pipeline.
 
 ```java
 ExecutorService executor = Executors.newFixedThreadPool(5);
