@@ -15,6 +15,7 @@ public class HelloWorld {
 ```
 
 It also provides two more static methods to print interpolated strings:
+
 eg.
 ```java
 import static it.thommibens.beard.utility.print.Printers.*;
