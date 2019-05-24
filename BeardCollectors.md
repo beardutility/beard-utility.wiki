@@ -1,5 +1,5 @@
 # BeardCollectors 
-It provide a collection of java usefull `Collector`
+It provides a collection of java usefull `Collector`
 
 
 ## collectThenWaitAndStream
@@ -8,11 +8,11 @@ Provides a collector usefull when you have to work with a `Stream<CompletableFut
 ```java
 ExecutorService executor = Executors.newFixedThreadPool(5);
 IntStream.range(0, 10)
-  .mapToObj(i ->  CompletableFuture.supplyAsync(() -> String.valueOf(i), executor)) // An asynchronous execution
-  .collect(BeardCollectors.collectThenWaitAndStream()) // Collect all the futures, wait for them to complete, then stream results
-  .filter(OptionalCompletion::completedNormally) // Handle executions exceptions
+  .mapToObj(i ->  CompletableFuture.supplyAsync(() -> String.valueOf(i), executor)) // Transforms data asynchronously
+  .collect(BeardCollectors.collectThenWaitAndStream()) // Collects all the futures, wait for them to complete, then stream results
+  .filter(OptionalCompletion::completedNormally) // Handles executions exceptions
   .map(OptionalCompletion::get) 
-  .map(Optional::get) // Handle null executions results
+  .map(Optional::get) // Handles null executions results
   .forEach(System.out::println);
 ```
 
